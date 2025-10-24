@@ -9,7 +9,16 @@ function isStrongPassword(password) {
     return true;
 }
 
-console.log(isStrongPassword("Qwerty"));
-console.log(isStrongPassword("passwordQwerty"));
-console.log(isStrongPassword("qwerty123"));
-console.log(isStrongPassword(Qwerty123));
+document.getElementById("loginButton").addEventListener("click", function() {
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    if (isStrongPassword(password)) {
+        message.textContent = "Password is strong!";
+        message.style.color="green";
+    } else {
+        message.textContent = "Password is weak..."
+        message.style.color="red"
+    }
+});
+
